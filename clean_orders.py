@@ -1,0 +1,20 @@
+import pandas as pd
+orders = pd.read_csv("raw_orders.csv")
+orders.columns = orders.columns.str.strip().str.lower().str.replace(' ', '_').str.replace('(', '').str.replace(')', '')
+orders = orders.drop_duplicates(subset=['order_id'], keep='first')
+orders.customer_name = orders.customer_name.str.strip().str.title()
+orders.city = orders.city.str.strip().str.title()
+orders.status = orders.status.str.strip().str.title().fillna('Unknown')
+orders.order_date = pd.to_datetime(orders.order_date, format="mixed", dayfirst=True)
+orders.qty = orders.qty.fillna(1).astype(int)
+orders['needs_review'] = orders.price_dzd.isna()
+orders['total_dzd'] = orders.qty * orders.price_dzd
+summary = (
+    orders.groupby(['city', 'status'])
+    .agg({'order_id': 'count', 'total_dzd': 'sum'})
+    .rename(columns={'order_id': 'total_orders'})
+    .reset_index()
+    .sort_values(by='total_dzd', ascending=False)
+)
+orders.to_csv("cleaned_orders.csv", index=False)
+summary.to_csv("city_summary.csv", index=False)

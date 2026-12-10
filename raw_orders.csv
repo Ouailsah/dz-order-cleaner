@@ -1,0 +1,56 @@
+Order ID,Customer Name,CITY,product,Qty,Price (DZD),ORDER_date,Status
+A1031,NADIA SLIMANI,alger,Sneakers,2,,17-11-26,Confirmed 
+A1043,NADIA SLIMANI,Constantine,Jacket,,1500,2026-11-02,
+A1034,NADIA SLIMANI,Constantine,Sneakers,3,2500,2026-11-07,confirmed
+A1006,Yacine Mebarki,Alger,Jacket,,6900,2026-11-10,PENDING
+A1036,NADIA SLIMANI,Annaba,T-shirt,1,1500,2026-11-30,returned
+A1016,Sara Khelifi,Constantine,T-shirt,2,4800,2026-11-20,Confirmed 
+A1020,Lina Boudiaf,Alger,Cap,,3200,22-11-26,PENDING
+A1021,Yacine Mebarki,Constantine,Jacket,3,,01-11-26,Confirmed 
+A1005,Yacine Mebarki,Oran,Cap,2,,18/11/2026,
+A1023,Meriem Ouali,Setif,Cap,1,3200,04/11/2026,Confirmed 
+A1019,Walid Cherif,alger,Hoodie,1,3200,2026-11-22,Confirmed 
+A1004,Amine Benali,Blida,Jacket,,2500,2026-11-21,confirmed
+A1014,Sara Khelifi,Alger,Sneakers,,6900,"Nov 23, 2026",PENDING
+A1002,Amine Benali,Blida,Hoodie,1,2500,"Nov 19, 2026",returned
+A1045,Yacine Mebarki,Constantine,Jacket,1,,06/11/2026,PENDING
+A1047,Amine Benali,Annaba,T-shirt,,1500,09/11/2026,confirmed
+A1020,Lina Boudiaf,Alger,Cap,,3200,22-11-26,PENDING
+A1040,Yacine Mebarki,Alger,T-shirt,1,,2026-11-05,returned
+A1013,Meriem Ouali,Blida,Cap,1,2500,20-11-26,returned
+A1025,Yacine Mebarki,Blida,T-shirt,3,,19/11/2026,confirmed
+A1035,Meriem Ouali,alger,Sneakers,2,1500,08/11/2026,returned
+A1038,Sara Khelifi,Setif,Hoodie,2,3200,13/11/2026,Confirmed 
+A1018,karim haddad,alger,Cap,,4800,"Nov 18, 2026",PENDING
+A1029,Yacine Mebarki,Blida,T-shirt,2,,16-11-26,Confirmed 
+A1001,Yacine Mebarki,Constantine,T-shirt,1,,11/11/2026,PENDING
+A1044,Amine Benali,Annaba,Cap,2,,05/11/2026,Confirmed 
+A1048,NADIA SLIMANI,Blida,Jacket,,,2026-11-15,PENDING
+A1003,Lina Boudiaf,Alger,Jacket,,2500,03/11/2026,Confirmed 
+A1037,Yacine Mebarki,Constantine,Sneakers,1,6900,"Nov 29, 2026",returned
+A1012,Sara Khelifi,Annaba,Jacket,,4800,01-12-26,PENDING
+A1014,Sara Khelifi,Alger,Sneakers,,6900,"Nov 23, 2026",PENDING
+A1027,NADIA SLIMANI,Constantine,T-shirt,1,1500,"Nov 20, 2026",returned
+A1022,Amine Benali,Constantine,Jacket,,1500,"Nov 23, 2026",returned
+A1041,Lina Boudiaf,Annaba,Hoodie,1,4800,2026-11-28,PENDING
+A1033,Meriem Ouali,Oran,T-shirt,1,4800,"Nov 17, 2026",PENDING
+A1028,karim haddad,Alger,Hoodie,1,6900,16-11-26,PENDING
+A1039,Meriem Ouali,Annaba,Hoodie,,,"Nov 19, 2026",PENDING
+A1049,Meriem Ouali,Blida,Hoodie,,4800,2026-11-15,returned
+A1011,Walid Cherif,alger,Sneakers,2,1500,"Nov 17, 2026",confirmed
+A1032,Lina Boudiaf,Annaba,Hoodie,,6900,2026-11-20,Confirmed 
+A1026,Lina Boudiaf,Blida,Cap,2,6900,28-11-26,PENDING
+A1007,Sara Khelifi,Blida,T-shirt,,3200,"Nov 04, 2026",
+A1015,Walid Cherif,Setif,Sneakers,1,1500,23-11-26,Confirmed 
+A1030,Amine Benali,Annaba,Jacket,3,6900,23/11/2026,PENDING
+A1009,Yacine Mebarki,Setif,Hoodie,1,,26-11-26,
+A1017,Walid Cherif,Annaba,Cap,1,3200,"Nov 13, 2026",returned
+A1005,Yacine Mebarki,Oran,Cap,2,,18/11/2026,
+A1024,Yacine Mebarki,Alger,Sneakers,,2500,15/11/2026,confirmed
+A1043,NADIA SLIMANI,Constantine,Jacket,,1500,2026-11-02,
+A1042,Lina Boudiaf,Annaba,Jacket,3,4800,"Nov 17, 2026",Confirmed 
+A1046,Meriem Ouali,Annaba,T-shirt,,2500,2026-11-22,Confirmed 
+A1010,NADIA SLIMANI,Setif,Cap,3,,16/11/2026,confirmed
+A1050,Walid Cherif,Alger,Cap,,4800,05/11/2026,Confirmed 
+A1008,NADIA SLIMANI,Constantine,Jacket,,4800,14-11-26,Confirmed 
+A1028,karim haddad,Alger,Hoodie,1,6900,16-11-26,PENDING
