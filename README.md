@@ -1,20 +1,52 @@
-# DZ E-Commerce Order & Lead Data Cleaner
+# DZ E-Commerce Order Cleaner
 
-An automated Python & Pandas data-cleaning pipeline built to standardize messy Cash-on-Delivery (COD) order exports and prospect lists.
-
-## What It Solves
-Raw e-commerce and CRM CSV exports often suffer from duplicate entries, mixed date formats, inconsistent capitalization, and missing values. This pipeline transforms raw exports into an analysis-ready dataset and generates a city-level revenue summary.
-
-## Pipeline Steps
-1. **Header Normalization:** Converts messy headers into clean `snake_case`.
-2. **Deduplication:** Removes duplicate `order_id` records to prevent double-shipping and revenue distortion.
-3. **Text & Status Standardization:** Strips whitespace, normalizes names/cities to Title Case, and labels missing statuses as `Unknown`.
-4. **Date Parsing:** Unifies mixed date formats (`DD-MM-YY`, `YYYY-MM-DD`, `Mon DD, YYYY`) into ISO `YYYY-MM-DD`.
-5. **Validation & Revenue Calculation:** Imputes missing quantities, flags rows with missing prices (`needs_review = True`), and computes `total_dzd`.
-6. **Aggregation:** Outputs a `city` × `status` summary table sorted by total revenue.
+Cleans messy Cash-on-Delivery (COD) order exports with Python and Pandas.
+It removes duplicates, fixes dates and text, flags rows that need a human check, and writes a city-level summary and a quality report.
 
 ## Usage
-```bash
-pip install pandas
-python clean_orders.py
+
 ```
+pip install -r requirements.txt
+python clean_orders.py raw_orders.csv
+```
+
+Outputs are saved next to the input file:
+
+- `cleaned_orders.csv`: cleaned data
+- `city_summary.csv`: orders and revenue by city and status
+- `quality_report.txt`: rows in/out, duplicates removed, flagged rows, missing values
+
+## Input columns
+
+`Order ID, Customer Name, City, Product, Qty, Price (DZD), Order Date, Status`
+
+Headers are normalized, so capitalization and spaces don't matter.
+
+## What it does
+
+1. Normalizes headers to snake_case
+2. Removes duplicate `order_id` rows (keeps the first)
+3. Trims text, applies Title Case to names and cities, sets a missing status to "Unknown"
+4. Parses dates in these formats: `YYYY-MM-DD`, `DD/MM/YYYY`, `DD-MM-YY`, `Mon DD, YYYY`
+5. Fills a missing quantity with 1 and marks it in `qty_assumed`
+6. Sets `needs_review` when the price is missing, the quantity was assumed, or the date is unreadable
+7. Computes `total_dzd = qty * price_dzd`
+
+## Example
+
+| Before | After |
+|---|---|
+| `NADIA SLIMANI`, `alger`, `17-11-26`, `Confirmed ` | `Nadia Slimani`, `Alger`, `2026-11-17`, `Confirmed` |
+| Qty blank | `qty = 1`, `qty_assumed = True` |
+| Price blank | `total_dzd` empty, `needs_review = True` |
+
+## Assumptions and limits
+
+- Dates with a slash or dash are read as day first
+- Rows with the same `order_id` are treated as duplicates
+- Missing prices are not guessed and are left out of revenue totals
+- The original file is never changed
+
+## Sample data
+
+`raw_orders.csv` is synthetic. No real customer data is included.

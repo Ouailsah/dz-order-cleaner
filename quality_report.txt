@@ -1,0 +1,16 @@
+QUALITY REPORT
+Rows in: 55
+Rows out: 50
+Duplicate order_ids removed: 5
+Dates that could not be parsed: 0
+Rows flagged needs_review: 30
+Quantities assumed to be 1: 19
+Missing values before cleaning:
+order_id          0
+customer_name     0
+city              0
+product           0
+qty              22
+price_dzd        14
+order_date        0
+status            6
