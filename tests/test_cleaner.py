@@ -164,7 +164,7 @@ def test_empty_file_raises_clear_error(tmp_path):
     with pytest.raises(ValueError, match="Empty CSV file"):
         main(str(path))
 
-def test_header_only_file_raises_clear_error(tmp_path):
+def test_header_only_file_is_handled(tmp_path):
     path = tmp_path / "header_only.csv"
     path.write_text(
         "Order ID,Customer Name,CITY,product,Qty,Price (DZD),ORDER_date,Status\n"
@@ -174,4 +174,30 @@ def test_header_only_file_raises_clear_error(tmp_path):
     report_text = (tmp_path / "quality_report.txt").read_text()
     assert "Rows in: 0" in report_text
     assert "Rows out: 0" in report_text
-    
+
+def test_blank_order_ids_are_kept_and_flagged(tmp_path):
+    path = tmp_path / "blank_ids.csv"
+    path.write_text(
+        "Order ID,Customer Name,CITY,product,Qty,Price (DZD),ORDER_date,Status\n"
+        "A1,ali,alger,Cap,1,100,2026-11-01,Confirmed\n"
+        ",sara,alger,Cap,1,100,2026-11-02,Confirmed\n"
+        ",nadia,oran,Cap,1,100,2026-11-03,Confirmed\n"
+    )
+    main(str(path))
+    cleaned = pd.read_csv(tmp_path / "cleaned_orders.csv")
+    report_text = (tmp_path / "quality_report.txt").read_text()
+    assert len(cleaned) == 3
+    assert cleaned["needs_review"].sum() == 2
+    assert "Duplicate order_ids removed: 0" in report_text
+
+def test_blank_order_ids_are_counted_in_summary(tmp_path):
+    path = tmp_path / "blank_ids.csv"
+    path.write_text(
+        "Order ID,Customer Name,CITY,product,Qty,Price (DZD),ORDER_date,Status\n"
+        "A1,ali,alger,Cap,1,100,2026-11-01,Confirmed\n"
+        ",sara,alger,Cap,1,100,2026-11-02,Confirmed\n"
+        ",nadia,oran,Cap,1,100,2026-11-03,Confirmed\n"
+    )
+    main(str(path))
+    summary = pd.read_csv(tmp_path / "city_summary.csv")
+    assert summary["total_orders"].sum() == 3

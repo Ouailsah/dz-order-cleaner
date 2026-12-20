@@ -35,10 +35,10 @@ def main(path):
     if missing:
         raise ValueError(f"Missing required column(s): {', '.join(missing)}")
 
-
     n_in = len(orders)
     missing_before = orders.isna().sum()
-    orders = orders.drop_duplicates(subset=["order_id"], keep="first")
+    is_dupe = orders.duplicated(subset=["order_id"], keep="first") & orders["order_id"].notna()
+    orders = orders[~is_dupe].copy()
     n_dupes = n_in - len(orders)
 
     orders["customer_name"] = orders["customer_name"].str.strip().str.title()
@@ -50,12 +50,12 @@ def main(path):
 
     orders["qty_assumed"] = orders["qty"].isna()
     orders["qty"] = orders["qty"].fillna(1).astype(int)
-    orders["needs_review"] = orders["price_dzd"].isna() | orders["qty_assumed"] | orders["order_date"].isna()
+    orders["needs_review"] = (orders["price_dzd"].isna() | orders["qty_assumed"] | orders["order_date"].isna() | orders["order_id"].isna())
     orders["total_dzd"] = orders["qty"] * orders["price_dzd"]
 
     summary = (
         orders.groupby(["city", "status"])
-        .agg(total_orders=("order_id", "count"),
+        .agg(total_orders=("order_id", "size"),
              total_dzd=("total_dzd", "sum"),
              needs_review=("needs_review", "sum"))
         .reset_index()

@@ -59,7 +59,9 @@ Required columns: `order_id, customer_name, city, status, order_date, qty, price
 ## Assumptions and limits
 
 - Dates with a slash or dash are read as day first
-- Rows with the same `order_id` are treated as duplicates, and only the first is kept, even if the other rows have different quantities or prices
+- Two-digit years are read as 2000-2068 for 00-68 and 1969-1999 for 69-99
+- Rows with the same non-blank `order_id` are treated as duplicates, and only the first is kept, even if the other rows have different quantities or prices
+- Rows with a blank `order_id` are kept and flagged `needs_review`
 - Rows with a missing city are kept in `cleaned_orders.csv` but do not appear in `city_summary.csv`
 - Missing prices are not guessed and are left out of revenue totals
 - The original file is never changed
