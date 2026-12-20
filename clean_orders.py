@@ -4,6 +4,8 @@ from pathlib import Path
 import pandas as pd
 
 DATE_FORMATS = ["%Y-%m-%d", "%d/%m/%Y", "%d-%m-%y", "%b %d, %Y"]
+REQUIRED_COLUMNS = ["order_id", "customer_name", "city", "status",
+                    "order_date", "qty", "price_dzd"]
 
 
 def parse_dates(s):
@@ -16,7 +18,10 @@ def parse_dates(s):
 
 def main(path):
     src = Path(path)
-    raw = pd.read_csv(src)
+    try:
+        raw = pd.read_csv(src)
+    except pd.errors.EmptyDataError:
+        raise ValueError("Empty CSV file") from None
     orders = raw.copy()
 
     orders.columns = (
@@ -25,6 +30,11 @@ def main(path):
         .str.replace("(", "", regex=False)
         .str.replace(")", "", regex=False)
     )
+
+    missing = [c for c in REQUIRED_COLUMNS if c not in orders.columns]
+    if missing:
+        raise ValueError(f"Missing required column(s): {', '.join(missing)}")
+
 
     n_in = len(orders)
     missing_before = orders.isna().sum()

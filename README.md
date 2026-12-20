@@ -16,11 +16,22 @@ Outputs are saved next to the input file:
 - `city_summary.csv`: orders and revenue by city and status
 - `quality_report.txt`: rows in/out, duplicates removed, flagged rows, missing values
 
+## Running the tests
+
+```
+pip install -r requirements.txt
+pytest
+```
+
+The tests cover date parsing, text cleaning, missing quantities and prices, duplicate removal, the quality report and city summary, and edge cases (empty file, header-only file, missing columns, invalid dates).
+
 ## Input columns
 
 `Order ID, Customer Name, City, Product, Qty, Price (DZD), Order Date, Status`
 
 Headers are normalized, so capitalization and spaces don't matter.
+
+Required columns: `order_id, customer_name, city, status, order_date, qty, price_dzd`
 
 ## What it does
 
@@ -40,10 +51,16 @@ Headers are normalized, so capitalization and spaces don't matter.
 | Qty blank | `qty = 1`, `qty_assumed = True` |
 | Price blank | `total_dzd` empty, `needs_review = True` |
 
+## Errors
+
+- An empty file stops with `Empty CSV file`
+- A file missing a required column stops with `Missing required column(s): ...`
+
 ## Assumptions and limits
 
 - Dates with a slash or dash are read as day first
-- Rows with the same `order_id` are treated as duplicates
+- Rows with the same `order_id` are treated as duplicates, and only the first is kept, even if the other rows have different quantities or prices
+- Rows with a missing city are kept in `cleaned_orders.csv` but do not appear in `city_summary.csv`
 - Missing prices are not guessed and are left out of revenue totals
 - The original file is never changed
 
